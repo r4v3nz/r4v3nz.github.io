@@ -1,0 +1,17 @@
+---
+/** Editor de fluxo da plataforma de leads, reconstruído com regras inventadas. */
+import type { Lang } from '../content/site';
+const { lang, alt } = Astro.props as { lang: Lang; alt: string };
+const t = {
+  pt: [['Entrada', 'Webhook'], ['Regra', 'Renda informada'], ['Consulta', 'Vínculo de emprego'], ['Modelo', 'Chance acima de 20%'], ['Atendimento', 'Prioridade alta'], ['Arquivo', 'Nova análise em 30 dias']],
+  en: [['Input', 'Webhook'], ['Rule', 'Income provided'], ['Query', 'Employment link'], ['Model', 'Chance above 20%'], ['Sales', 'High priority'], ['Archive', 'Review in 30 days']],
+}[lang];
+const yes = lang === 'en' ? 'Yes' : 'Sim', no = lang === 'en' ? 'No' : 'Não';
+---
+<div class="screen graph" role="img" aria-label={alt}>
+  <div class="nodes">
+    {t.map(([kind, name], i) => <div class={`node n${i}`} style={`--i:${i}`}><span>{kind}</span><b>{name}</b></div>)}
+    <div class="fork"><em>{yes}</em><em>{no}</em></div>
+    {[0, 1, 2, 3, 4].map((i) => <div class:list={['run', i % 2 ? 'down' : 'up']} style={`--d:${i * -1.3}s`}><i class="packet"></i></div>)}
+  </div>
+</div>

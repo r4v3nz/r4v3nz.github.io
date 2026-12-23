@@ -1,0 +1,25 @@
+---
+import { capture, mark } from '../content/model';
+import type { Lang } from '../content/site';
+const { lang, alt } = Astro.props as { lang: Lang; alt: string };
+const text = {
+  pt: { title: '99% das aprovações com 39% menos consultas', x: 'Consultas realizadas', y: 'Aprovações encontradas', random: 'Sem modelo' },
+  en: { title: '99% of approvals with 39% fewer queries', x: 'Queries made', y: 'Approvals found', random: 'No model' },
+}[lang];
+const step = 100 / (capture.length - 1);
+const line = capture.map((y, i) => `${i ? 'L' : 'M'}${(i * step).toFixed(1)} ${(100 - y).toFixed(1)}`).join('');
+---
+<figure class="curve">
+  <figcaption>{text.title}</figcaption>
+  <div class="plot" role="img" aria-label={alt}>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path class="random" d="M0 100L100 0" />
+      <path class="model" d={line} />
+    </svg>
+    <i class="packet" style={`left:${mark.lookups}%;bottom:${mark.approvals}%`}></i>
+    <span class="at" style={`left:${mark.lookups}%;top:6%`}>{mark.approvals}%</span>
+    <span class="base">{text.random}</span>
+    <span class="y">{text.y}</span>
+    <span class="x">{text.x}</span>
+  </div>
+</figure>

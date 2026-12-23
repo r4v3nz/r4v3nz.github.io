@@ -1,0 +1,7 @@
+---
+const { steps } = Astro.props as { steps: string[][] };
+---
+<div class="flow">
+  <div class="rail" aria-hidden="true"><div><i class="packet"></i></div></div>
+  <ol>{steps.map(([name, what], i) => <li style={`--i:${i}`}><strong>{name}</strong><span>{what}</span></li>)}</ol>
+</div>

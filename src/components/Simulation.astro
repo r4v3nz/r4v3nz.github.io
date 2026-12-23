@@ -1,0 +1,42 @@
+---
+/** Tela de simulação do Argon, reconstruída: nomes, bancos e valores são inventados. */
+import type { Lang } from '../content/site';
+const { lang, alt } = Astro.props as { lang: Lang; alt: string };
+const t = {
+  pt: { title: 'Simulação', who: 'Marina Teste', product: 'Consignado CLT', bank: 'Banco', wait: 'Consultando', none: 'Sem oferta', down: 'Indisponível', retry: 'nova tentativa agendada', best: 'Melhor oferta', of: '24 parcelas de', send: 'Enviar proposta' },
+  en: { title: 'Simulation', who: 'Marina Test', product: 'Payroll loan', bank: 'Bank', wait: 'Querying', none: 'No offer', down: 'Unavailable', retry: 'retry scheduled', best: 'Best offer', of: '24 installments of', send: 'Send proposal' },
+}[lang];
+const money = (v: number) => v.toLocaleString(lang === 'en' ? 'en-US' : 'pt-BR', { style: 'currency', currency: 'BRL' }).replace(/\s/g, ' ');
+const rows = [
+  { n: 'A', at: 1.1, value: 6240, part: 389.9 },
+  { n: 'B', at: 2.6, value: 7180, part: 432.5, best: true },
+  { n: 'C', at: 0.7, off: t.none },
+  { n: 'D', at: 3.6, value: 5925.4, part: 371.2 },
+  { n: 'E', at: 4.4, off: t.down, note: t.retry },
+];
+/** Um ciclo de 9 s; cada linha responde no seu instante. */
+const pct = (s: number) => ((s / 9) * 100).toFixed(1) + '%';
+const frames = rows.map((r, i) => `
+@keyframes wait${i}{0%,${pct(r.at)}{opacity:1}${pct(r.at + 0.15)},100%{opacity:0}}
+@keyframes come${i}{0%,${pct(r.at + 0.1)}{opacity:0;transform:translateY(10px)}${pct(r.at + 0.5)},96%{opacity:1;transform:none}100%{opacity:0;transform:none}}`).join('') + `
+@keyframes win{0%,${pct(4.8)}{background-color:#ff5a3300;box-shadow:-16px 0 #ff5a3300,16px 0 #ff5a3300;color:#fff;border-color:#4a352b}${pct(5.2)},96%{background-color:#ff5a33;box-shadow:-16px 0 #ff5a33,16px 0 #ff5a33;color:#1a0d08;border-color:#ff5a33}100%{background-color:#ff5a3300;box-shadow:-16px 0 #ff5a3300,16px 0 #ff5a3300;color:#fff;border-color:#4a352b}}
+@keyframes win-act{0%,${pct(4.9)}{opacity:0}${pct(5.3)},96%{opacity:1}100%{opacity:0}}`;
+---
+<style is:inline set:html={frames}></style>
+<div class="screen sim" role="img" aria-label={alt}>
+  <div class="top"><b>{t.title}</b><span>{t.who}</span><span>{t.product}</span></div>
+  <div class="rows">
+    {rows.map((r, i) => (
+      <div class:list={['row', r.best && 'best']} style={`--wait:wait${i};--come:come${i}`}>
+        <b>{t.bank} {r.n}</b>
+        <div class="slot">
+          <span class="wait"><i class="packet"></i>{t.wait}</span>
+          {r.value
+            ? <span class="done"><strong>{money(r.value)}</strong><span>{t.of} {money(r.part!)}</span></span>
+            : <span class="done none"><strong>{r.off}</strong><span>{r.note}</span></span>}
+        </div>
+        <span class="act">{r.best && t.best}</span>
+      </div>
+    ))}
+  </div>
+</div>

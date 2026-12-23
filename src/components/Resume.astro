@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import { content, type Lang } from '../content/site';
+import { resume } from '../content/resume';
+const { lang } = Astro.props as { lang: Lang };
+const r = resume[lang];
+const links = content[lang].links;
+---
+<!doctype html>
+<html lang={content[lang].lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Vinicius Rodrigues, {r.headline}</title>
+    <style>
+      @page { size: A4; margin: 10mm 15mm; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font: 9pt/1.36 'Schibsted Grotesk Variable', Arial, sans-serif; color: #1a0d08; max-width: 178mm; margin: 24px auto; padding: 0 16px; }
+      @media print { body { margin: 0; padding: 0; max-width: none; } }
+      h1 { font-size: 24pt; line-height: 1.05; }
+      .headline { font-size: 11.5pt; font-weight: 600; margin: 1mm 0 1.5mm; }
+      a { color: inherit; }
+      h2 { font-size: 10.5pt; border-top: 1.5pt solid #ff5a33; padding-top: 1.2mm; margin: 2.8mm 0 1.1mm; }
+      .job { break-inside: avoid; margin-bottom: 1.4mm; }
+      .job header { display: flex; justify-content: space-between; gap: 8mm; }
+      h3 { font-size: 9.8pt; font-weight: 700; }
+      ul { padding-left: 4mm; }
+      li::marker { color: #ff5a33; }
+      .line { margin-bottom: 0.4mm; }
+    </style>
+  </head>
+  <body>
+    <h1>Vinicius Rodrigues</h1>
+    <p class="headline">{r.headline}</p>
+    <p>{r.place} | <a href={`mailto:${links.email}`}>{links.email}</a></p>
+    <p><a href={links.linkedin}>linkedin.com/in/viniciusrodriguesjose</a> | <a href={links.github}>github.com/r4v3nz</a> | <a href={links.tryhackme}>tryhackme.com/p/r4v3nz</a></p>
+    <h2>{r.sections.profile}</h2>
+    <p>{r.profile}</p>
+    <h2>{r.sections.experience}</h2>
+    {r.jobs.map((j) => <div class="job"><header><h3>{j.role}</h3><span>{j.when}</span></header><ul>{j.items.map((i) => <li>{i}</li>)}</ul></div>)}
+    <h2>{r.sections.projects}</h2>
+    {r.projects.map(([k, v]) => <p class="line"><b>{k}:</b> {v}</p>)}
+    <h2>{r.sections.skills}</h2>
+    {r.skills.map(([k, v]) => <p class="line"><b>{k}:</b> {v}</p>)}
+    <h2>{r.sections.education}</h2>
+    {r.education.map((e) => <p class="line">{e}</p>)}
+  </body>
+</html>

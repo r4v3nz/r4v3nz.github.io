@@ -1,0 +1,31 @@
+---
+import * as icons from 'simple-icons';
+import { content, type Lang } from '../content/site';
+import { stack } from '../content/stack';
+const { lang } = Astro.props as { lang: Lang };
+const path = (key: string) => {
+  const icon = (icons as unknown as Record<string, { path: string }>)[key];
+  if (!icon) throw new Error(`Ícone não encontrado: ${key}`);
+  return icon.path;
+};
+---
+<section class="band" id="tecnologias">
+  <h2>{content[lang].skillsTitle}</h2>
+  <div class="tools">
+    {stack[lang].map((group) => (
+      <div class="group">
+        <h3>{group.name}</h3>
+        <ul>
+          {group.items.map(([icon, name, use]) => (
+            <li>
+              <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={path(icon)} /></svg></span>
+              <strong>{name}</strong>
+              <span>{use}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <dl class="skills">{content[lang].skills.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+</section>

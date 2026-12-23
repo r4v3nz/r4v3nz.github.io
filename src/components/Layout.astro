@@ -1,0 +1,73 @@
+---
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '../styles.css';
+import { content, type Lang } from '../content/site';
+
+type Props = { lang: Lang; title: string; description: string; path: string; otherPath: string };
+const { lang, title, description, path, otherPath } = Astro.props;
+const t = content[lang];
+const home = lang === 'en' ? '/en/' : '/';
+const abs = (p: string) => new URL(p, Astro.site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Vinicius Rodrigues',
+  alternateName: 'r4v3nz',
+  url: abs(home).href,
+  jobTitle: 'Software Engineer',
+  worksFor: { '@type': 'Organization', name: 'NG Promotora' },
+  sameAs: [t.links.github, t.links.linkedin],
+};
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(path)} />
+    <link rel="alternate" hreflang="pt-BR" href={abs(lang === 'pt' ? path : otherPath)} />
+    <link rel="alternate" hreflang="en" href={abs(lang === 'en' ? path : otherPath)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ff5a33" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(path)} />
+    <meta property="og:image" content={abs(lang === 'en' ? '/og-en.png' : '/og.png')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">{t.skip}</a>
+    <header>
+      <a class="brand" href={home}>r4v3nz<i class="packet"></i></a>
+      <nav>
+        {t.nav.map(([hash, label]) => <a href={home + hash} data-hash={hash}>{label}</a>)}
+        <a href={otherPath} lang={t.other.lang} hreflang={t.other.lang}>{t.other.label}</a>
+      </nav>
+      <div class="progress" aria-hidden="true"><div><i class="packet"></i></div></div>
+    </header>
+    <main id="conteudo"><slot /></main>
+    <footer id="contato">
+      <h2><span>{t.contact.title}</span><i class="packet"></i></h2>
+      <div class="ends">
+        <a class="mail" href={`mailto:${t.links.email}`}>{t.links.email}</a>
+        <p>{t.contact.text}</p>
+        <ul>
+          <li><a href={t.cta.cvFile} download>{t.cta.cv}</a></li>
+          <li><a href={t.links.linkedin}>LinkedIn</a></li>
+          <li><a href={t.links.github}>GitHub</a></li>
+        </ul>
+      </div>
+    </footer>
+    <script>
+      const seen = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.target.classList.toggle('on', e.isIntersecting)),
+        { threshold: 0.35 },
+      );
+      document.querySelectorAll('.flow, .curve, .screen').forEach((el) => seen.observe(el));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+/** A mesma cobrinha do perfil no GitHub, atualizada duas vezes por dia pelo repositório r4v3nz/r4v3nz. */
+import { content, type Lang } from '../content/site';
+const { lang } = Astro.props as { lang: Lang };
+const c = content[lang].commits;
+---
+<section class="band commits" id="commits">
+  <h2>{c.title}</h2>
+  <a href={content[lang].links.github} aria-label={c.link}>
+    <img src="https://raw.githubusercontent.com/r4v3nz/r4v3nz/output/snake.svg?v=2" width="880" height="192" loading="lazy" alt={c.alt} />
+  </a>
+</section>
+<script>
+  // Sem a imagem, a seção não tem o que mostrar.
+  const image = document.querySelector<HTMLImageElement>('.commits img');
+  const hide = () => image?.closest('section')?.remove();
+  if (image?.complete && !image.naturalWidth && image.currentSrc) hide();
+  else image?.addEventListener('error', hide);
+</script>

@@ -1,0 +1,21 @@
+---
+/** Formação e prática em segurança. O registro ao lado é fictício. */
+import { content, type Lang } from '../content/site';
+const { lang } = Astro.props as { lang: Lang };
+const s = content[lang].security;
+---
+<section class="band security" id="seguranca">
+  <div class="intro-sec">
+    <h2>{s.title}</h2>
+    <div><p class="big">{s.lead}</p><p class="thm"><a href={content[lang].links.tryhackme}>{s.link}</a></p></div>
+  </div>
+  <div class="screen vault" role="img" aria-label={s.alt}>
+    {s.record.map(([key, value], row) => (
+      <div class="field">
+        <span>{key}</span>
+        <b aria-hidden="true">{[...value].map((c, i) => <i style={`--d:${(row * 0.35 + i * 0.05).toFixed(2)}s`}>{c === ' ' ? '\u00a0' : c}</i>)}</b>
+      </div>
+    ))}
+  </div>
+  <ul class="practice">{s.items.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}</ul>
+</section>

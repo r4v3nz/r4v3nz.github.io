@@ -1,0 +1,37 @@
+---
+import { content, type Lang } from '../content/site';
+import { cases, casePath, type Case } from '../content/cases';
+import Layout from './Layout.astro';
+import Visual from './Visual.astro';
+import Flow from './Flow.astro';
+
+const { lang, item } = Astro.props as { lang: Lang; item: Case };
+const t = content[lang];
+const l = t.labels;
+const list = cases[lang];
+const next = list[(list.findIndex((c) => c.slug === item.slug) + 1) % list.length];
+---
+<Layout lang={lang} title={`${item.name}, Vinicius Rodrigues`} description={item.summary} path={casePath(lang, item.slug)} otherPath={casePath(lang === 'en' ? 'pt' : 'en', item.slug)}>
+  <article class="study">
+    <div class="head">
+      <h1>{item.name}</h1>
+      <p>{item.summary}</p>
+    </div>
+    <Visual item={item} lang={lang} />
+    <dl class="meta">
+      <div><dt>{l.role}</dt><dd>{item.role}</dd></div>
+      <div><dt>{l.stack}</dt><dd>{item.stack}</dd></div>
+      <div><dt>{item.status ? l.status : "Site"}</dt><dd>{item.status}{item.status && item.link && <br />}{item.link && <a href={item.link.href}>{item.link.label}</a>}</dd></div>
+    </dl>
+    <section class="part"><h2>{l.context}</h2><div>{item.context.map((p) => <p class="big">{p}</p>)}</div></section>
+    <section class="wide"><h2>{l.flow}</h2><Flow steps={item.flow} /></section>
+    <section class="part">
+      <h2>{l.decisions}</h2>
+      <ol class="why">
+        {item.decisions.map((d) => <li><h3>{d.title}</h3><p>{d.why}</p><p class="cost"><b>{l.cost}</b> {d.cost}</p></li>)}
+      </ol>
+    </section>
+    <section class="part"><h2>{l.result}</h2><div>{item.result.map((p) => <p class="big">{p}</p>)}</div></section>
+    <a class="next" href={casePath(lang, next.slug)}><span>{l.next}</span><strong>{next.name}<i class="packet"></i></strong></a>
+  </article>
+</Layout>

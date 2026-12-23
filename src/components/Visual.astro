@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import corby from '../content/corby.png';
+import clube from '../content/clube.png';
+import { content, type Lang } from '../content/site';
+import type { Case } from '../content/cases';
+import Curve from './Curve.astro';
+import Simulation from './Simulation.astro';
+import Graph from './Graph.astro';
+
+const { item, lang } = Astro.props as { item: Case; lang: Lang };
+const shots = { corby, clube };
+const shot = item.visual === 'corby' || item.visual === 'clube' ? shots[item.visual] : null;
+---
+<div class="visual" style={`view-transition-name:${item.slug}`}>
+  {shot && <div class="shot"><Image src={shot} quality={88} alt={item.alt} widths={[640, 1280, 2560]} sizes="(max-width: 1440px) 92vw, 1320px" /></div>}
+  {item.visual === 'curve' && <Curve lang={lang} alt={item.alt} />}
+  {item.visual === 'argon' && <Simulation lang={lang} alt={item.alt} />}
+  {item.visual === 'leads' && <Graph lang={lang} alt={item.alt} />}
+  {(item.visual === 'argon' || item.visual === 'leads') && <p class="fake">{content[lang].labels.fake}</p>}
+</div>

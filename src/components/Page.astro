@@ -1,0 +1,64 @@
+---
+import { content, type Lang } from '../content/site';
+import { cases, casePath } from '../content/cases';
+import Layout from './Layout.astro';
+import Mark from './Mark.astro';
+import Visual from './Visual.astro';
+import Security from './Security.astro';
+import Stack from './Stack.astro';
+import Commits from './Commits.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = content[lang];
+---
+<Layout lang={lang} title={t.title} description={t.description} path={lang === 'en' ? '/en/' : '/'} otherPath={t.other.href}>
+  <section class="hero" id="topo">
+    <div class="intro">
+      <h1>{t.hero.lines.map((line, i) => <span class="line"><span style={`--i:${i}`}>{line}</span></span>)}</h1>
+      <div class="lead">
+        <p>{t.hero.lead}</p>
+        <p class="cta">
+          <a class="button" href={t.cta.cvFile} download>{t.cta.cv}</a>
+          <a href={t.links.linkedin}>LinkedIn</a>
+          <a href={t.links.github}>GitHub</a>
+        </p>
+      </div>
+    </div>
+    <Mark />
+  </section>
+
+  <section class="facts band">
+    <dl>{t.facts.map(([value, label]) => <div><dt>{value}</dt><dd>{label}</dd></div>)}</dl>
+  </section>
+
+  <section class="band" id="projetos">
+    <h2>{t.work}</h2>
+    {cases[lang].map((c) => (
+      <article class="case">
+        <div class="name"><h3><a href={casePath(lang, c.slug)}>{c.name}</a></h3><p>{c.what}</p></div>
+        <a class="look" href={casePath(lang, c.slug)} tabindex="-1" aria-label={c.name}><Visual item={c} lang={lang} /></a>
+        <div class="brief">
+          <p class="big">{c.summary}</p>
+          <div>
+            <p class="stack">{c.stack}</p>
+            <a class="open" href={casePath(lang, c.slug)}>{t.labels.open}<i class="packet"></i></a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <Security lang={lang} />
+
+  <section class="band career" id="carreira">
+    <div class="side"><h2>{t.careerTitle}</h2><p class="big">{t.careerLead}</p></div>
+    <div class="track">
+      <div class="runner" aria-hidden="true"><i class="packet"></i></div>
+      <ol>{t.career.map((c) => <li><p class="when">{c.when}</p><h3>{c.role}</h3><p>{c.text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <Stack lang={lang} />
+
+  <Commits lang={lang} />
+</Layout>
