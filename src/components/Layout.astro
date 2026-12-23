@@ -29,6 +29,7 @@ const person = {
     <link rel="canonical" href={abs(path)} />
     <link rel="alternate" hreflang="pt-BR" href={abs(lang === 'pt' ? path : otherPath)} />
     <link rel="alternate" hreflang="en" href={abs(lang === 'en' ? path : otherPath)} />
+    <link rel="alternate" hreflang="x-default" href={abs(lang === 'en' ? path : otherPath)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#ff5a33" />
     <meta property="og:type" content="website" />
