@@ -107,7 +107,7 @@ const pt: Case[] = [
       { title: 'Resposta imediata e resultado por WebSocket', why: 'Uma consulta bancária pode levar mais tempo do que uma requisição HTTP deve durar. A API confirma o pedido, e a tela recebe cada resposta assim que ela chega.', cost: 'A interface precisa lidar com resultados parciais e reconexão.' },
       { title: 'Web, workers e agendador em serviços distintos', why: 'O mesmo código é implantado em três papéis, que escalam de forma independente. Um pico de simulações não disputa recursos com a navegação.', cost: 'Implantação mais complexa e atenção à compatibilidade entre versões durante a troca.' },
     ],
-    result: ['O sistema é usado diariamente pela equipe comercial e atende picos de cerca de 7 mil requisições por minuto.', 'No painel financeiro, o carregamento sob demanda de gráficos e relatórios reduziu o JavaScript inicial em 24%, de 511 para 388 kB.'],
+    result: ['As simulações, antes manuais, são 100% automatizadas em mais de dez bancos. O sistema processa milhares de propostas por mês e atende picos de cerca de 7 mil requisições por minuto.', 'No painel financeiro, o carregamento sob demanda de gráficos e relatórios reduziu o JavaScript inicial em 24%, de 511 para 388 kB.'],
   },
   {
     ...leads,
@@ -215,7 +215,7 @@ const en: Case[] = [
       { title: 'Immediate response, results over WebSocket', why: 'A bank query can take longer than an HTTP request should last. The API confirms the request, and the screen receives each answer as it arrives.', cost: 'The interface has to handle partial results and reconnection.' },
       { title: 'Web, workers and scheduler as separate services', why: 'The same code is deployed in three roles that scale independently. A spike in simulations does not compete with page navigation for resources.', cost: 'More complex deployments, and versions must stay compatible during rollout.' },
     ],
-    result: ['The system is used daily by the sales team and handles peaks of about 7,000 requests per minute.', 'On the financial dashboard, loading charts and reports on demand cut initial JavaScript by 24%, from 511 to 388 kB.'],
+    result: ['Simulations, once manual, are 100% automated across more than ten banks. The system processes thousands of proposals per month and handles peaks of about 7,000 requests per minute.', 'On the financial dashboard, loading charts and reports on demand cut initial JavaScript by 24%, from 511 to 388 kB.'],
   },
   {
     ...leads,

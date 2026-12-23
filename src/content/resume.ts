@@ -25,7 +25,7 @@ export const resume: Record<Lang, Resume> = {
         'Apply security practices to systems handling personal data and payments: encrypted taxpayer IDs, one-time 2FA codes, HMAC-signed webhooks and rate limiting.',
         'Manage Docker Swarm deployments and automated, immutable Amazon S3 backups with Object Lock.' ] },
       { role: 'Full-Stack Developer | NG Promotora', when: 'Jan 2025 – Dec 2025', items: [
-        'Integrated banking APIs into Argon, the company’s internal CRM, using Laravel, Next.js and Vue.js. Sales teams simulate credit, compare bank responses and track proposals in one place.',
+        'Integrated more than ten banks into Argon, an internal CRM that processes thousands of proposals per month, using Laravel, Next.js and Vue.js. Credit simulations went from manual to 100% automated.',
         'Automated WhatsApp customer workflows based on simulation results, including authorization requests.',
         'Built dashboards separating simulated and contracted amounts and eliminating duplicate simulations.' ] },
       { role: 'Software Developer | NG Promotora', when: 'Feb 2024 – Dec 2024', items: ['Built Laravel and Vue.js features, integrated REST APIs and wrote relational database queries for internal systems.'] },
@@ -59,7 +59,7 @@ export const resume: Record<Lang, Resume> = {
         'Aplico práticas de segurança em sistemas com dados pessoais e pagamentos: CPF cifrado, segundo fator com código de uso único, webhooks com assinatura HMAC e limite de tentativas.',
         'Administro implantações com Docker Swarm e backups automatizados e imutáveis no Amazon S3 com Object Lock.' ] },
       { role: 'Desenvolvedor Full-Stack | NG Promotora', when: 'jan. 2025 – dez. 2025', items: [
-        'Integrei APIs bancárias ao Argon, CRM interno da empresa, com Laravel, Next.js e Vue.js. A equipe comercial simula crédito, compara as respostas dos bancos e acompanha propostas em um só lugar.',
+        'Integrei mais de dez bancos ao Argon, CRM interno que processa milhares de propostas por mês, com Laravel, Next.js e Vue.js. As simulações de crédito, antes manuais, passaram a ser 100% automatizadas.',
         'Automatizei fluxos de atendimento via WhatsApp conforme o resultado das simulações, incluindo pedidos de autorização.',
         'Desenvolvi painéis que separam valores simulados de contratados e eliminam simulações duplicadas.' ] },
       { role: 'Desenvolvedor de Software | NG Promotora', when: 'fev. 2024 – dez. 2024', items: ['Desenvolvi funcionalidades em Laravel e Vue.js, integrei APIs REST e escrevi consultas a bancos relacionais para sistemas internos.'] },
