@@ -15,24 +15,24 @@ export const resume: Record<Lang, Resume> = {
     headline: 'Software Engineer | Full-Stack, Backend & Cloud | Information Security',
     place: 'Ourinhos, São Paulo, Brazil | Remote',
     sections: { profile: 'Profile', experience: 'Professional experience', projects: 'Selected projects', skills: 'Technical skills', education: 'Education & languages' },
-    profile: 'Software engineer with hands-on experience designing, building and operating production systems. Studied Information Security and apply that knowledge to system design. Work across backend, frontend, cloud infrastructure and integrations, from business requirements to deployment and monitoring. Experienced with Go, TypeScript, PHP, distributed workloads and practical machine learning.',
+    profile: 'Software engineer who designs, builds and operates production systems, from business requirements to deployment and monitoring. I work mainly with Go, TypeScript, PHP and Python across backend, frontend, infrastructure and machine learning. I studied Information Security and apply that knowledge to what I build.',
     jobs: [
       { role: 'Software Engineer | NG Promotora', when: 'Jan 2026 – Present', items: [
         'Operate systems handling peaks of 7,000 requests per minute, using Go for concurrent banking API calls and replicated services for load distribution.',
-        'Moved long-running tasks to Redis queues with Laravel Horizon; background workflows run through webhooks and schedules.',
+        'Moved long-running tasks to Redis queues with Laravel Horizon, one per bank, so a slow bank does not hold up the others.',
         'Trained a CatBoost model to prioritize paid bank queries, reaching a ROC AUC of 0.945 on a time-based offline test with 5,807 cases. At the point that keeps 99% of approvals, 39% of queries would be avoided.',
         'Reduced initial dashboard JavaScript by 24% (511 to 388 kB) through on-demand loading of charts and reports in Next.js.',
-        'Apply security practices to systems handling personal data and payments: encrypted taxpayer IDs, single-use two-factor codes, HMAC-signed webhooks and rate limiting.',
+        'Apply security practices to systems handling personal data and payments: encrypted taxpayer IDs, one-time 2FA codes, HMAC-signed webhooks and rate limiting.',
         'Manage Docker Swarm deployments and automated, immutable Amazon S3 backups with Object Lock.' ] },
       { role: 'Full-Stack Developer | NG Promotora', when: 'Jan 2025 – Dec 2025', items: [
-        'Integrated banking APIs into a CRM using Laravel, Next.js and Vue.js, enabling sales teams to simulate credit, review bank responses and track proposals in one place.',
+        'Integrated banking APIs into Argon, the company’s internal CRM, using Laravel, Next.js and Vue.js. Sales teams simulate credit, compare bank responses and track proposals in one place.',
         'Automated WhatsApp customer workflows based on simulation results, including authorization requests.',
         'Built dashboards separating simulated and contracted amounts and eliminating duplicate simulations.' ] },
       { role: 'Software Developer | NG Promotora', when: 'Feb 2024 – Dec 2024', items: ['Built Laravel and Vue.js features, integrated REST APIs and wrote relational database queries for internal systems.'] },
       { role: 'Web Development Intern | NG Promotora', when: 'Mar 2023 – Jan 2024', items: ['Implemented internal application screens and forms and connected them to backend services.'] },
     ],
     projects: [
-      ['Corby (corby.g9promotora.com.br)', 'Subscription platform for credit sellers. Ledger-based balances, payment confirmation at the gateway and more than 130 automated tests. Laravel, Redis, Next.js.'],
+      ['Corby (corby.g9promotora.com.br)', 'Subscription platform for credit sellers. Balances are a ledger and payments are confirmed at the gateway; automated tests cover duplicate payments, withdrawals and reversals. Laravel, Redis, Next.js.'],
       ['Clube G9 (clube.g9promotora.com.br)', 'Referral program with traffic source detection, ledger and Pix withdrawals. Next.js, TypeScript, Laravel.'],
     ],
     skills: [
@@ -49,24 +49,24 @@ export const resume: Record<Lang, Resume> = {
     headline: 'Engenheiro de Software | Full-Stack, Backend e Cloud | Segurança da Informação',
     place: 'Ourinhos, SP | Remoto',
     sections: { profile: 'Perfil', experience: 'Experiência profissional', projects: 'Projetos selecionados', skills: 'Competências técnicas', education: 'Formação e idiomas' },
-    profile: 'Engenheiro de software com experiência em projetar, desenvolver e operar sistemas em produção. Cursei Segurança da Informação e aplico esse conhecimento no que desenvolvo. Atuo em backend, frontend, infraestrutura em nuvem e integrações, do requisito de negócio à implantação e ao monitoramento. Experiência com Go, TypeScript, PHP, processamento distribuído e aprendizado de máquina aplicado.',
+    profile: 'Engenheiro de software. Projeto, desenvolvo e opero sistemas em produção, do requisito de negócio à implantação e ao monitoramento. Trabalho principalmente com Go, TypeScript, PHP e Python, em backend, frontend, infraestrutura e aprendizado de máquina. Cursei Segurança da Informação e aplico esse conhecimento no que desenvolvo.',
     jobs: [
-      { role: 'Software Engineer | NG Promotora', when: 'jan. 2026 – atual', items: [
+      { role: 'Engenheiro de Software | NG Promotora', when: 'jan. 2026 – atual', items: [
         'Opero sistemas com picos de 7 mil requisições por minuto, com Go para chamadas concorrentes a APIs bancárias e serviços replicados para distribuir a carga.',
-        'Transferi tarefas demoradas para filas Redis com Laravel Horizon, em fluxos acionados por webhooks e agendamentos.',
+        'Transferi tarefas demoradas para filas Redis com Laravel Horizon, separadas por banco, para que a lentidão de um não afete os demais.',
         'Treinei um modelo CatBoost para priorizar consultas pagas a bancos, com AUC ROC de 0,945 em teste offline temporal com 5.807 casos. No ponto que mantém 99% das aprovações, 39% das consultas seriam evitadas.',
         'Reduzi em 24% o JavaScript inicial de um painel (de 511 para 388 kB), com carregamento sob demanda de gráficos e relatórios em Next.js.',
         'Aplico práticas de segurança em sistemas com dados pessoais e pagamentos: CPF cifrado, segundo fator com código de uso único, webhooks com assinatura HMAC e limite de tentativas.',
         'Administro implantações com Docker Swarm e backups automatizados e imutáveis no Amazon S3 com Object Lock.' ] },
-      { role: 'Full-Stack Developer | NG Promotora', when: 'jan. 2025 – dez. 2025', items: [
-        'Integrei APIs bancárias a um CRM com Laravel, Next.js e Vue.js, para a equipe comercial simular crédito, consultar respostas dos bancos e acompanhar propostas em um só lugar.',
+      { role: 'Desenvolvedor Full-Stack | NG Promotora', when: 'jan. 2025 – dez. 2025', items: [
+        'Integrei APIs bancárias ao Argon, CRM interno da empresa, com Laravel, Next.js e Vue.js. A equipe comercial simula crédito, compara as respostas dos bancos e acompanha propostas em um só lugar.',
         'Automatizei fluxos de atendimento via WhatsApp conforme o resultado das simulações, incluindo pedidos de autorização.',
         'Desenvolvi painéis que separam valores simulados de contratados e eliminam simulações duplicadas.' ] },
-      { role: 'Software Developer | NG Promotora', when: 'fev. 2024 – dez. 2024', items: ['Desenvolvi funcionalidades em Laravel e Vue.js, integrei APIs REST e escrevi consultas a bancos relacionais para sistemas internos.'] },
-      { role: 'Estagiário em desenvolvimento web | NG Promotora', when: 'mar. 2023 – jan. 2024', items: ['Implementei telas e formulários de aplicações internas e os conectei aos serviços de backend.'] },
+      { role: 'Desenvolvedor de Software | NG Promotora', when: 'fev. 2024 – dez. 2024', items: ['Desenvolvi funcionalidades em Laravel e Vue.js, integrei APIs REST e escrevi consultas a bancos relacionais para sistemas internos.'] },
+      { role: 'Estagiário em Desenvolvimento Web | NG Promotora', when: 'mar. 2023 – jan. 2024', items: ['Implementei telas e formulários de aplicações internas e os conectei aos serviços de backend.'] },
     ],
     projects: [
-      ['Corby (corby.g9promotora.com.br)', 'Plataforma por assinatura para vendedores de crédito. Saldo baseado em extrato, confirmação de pagamento no gateway e mais de 130 testes automatizados. Laravel, Redis, Next.js.'],
+      ['Corby (corby.g9promotora.com.br)', 'Plataforma por assinatura para vendedores de crédito. O saldo é um extrato e o pagamento é confirmado no gateway; testes automatizados cobrem pagamento repetido, saque e estorno. Laravel, Redis, Next.js.'],
       ['Clube G9 (clube.g9promotora.com.br)', 'Programa de indicação com identificação de origem, extrato e saque via Pix. Next.js, TypeScript, Laravel.'],
     ],
     skills: [

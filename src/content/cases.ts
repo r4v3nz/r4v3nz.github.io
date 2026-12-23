@@ -44,7 +44,7 @@ const pt: Case[] = [
       { title: 'Dois gateways, escolhidos pela tarifa', why: 'O sistema calcula o custo de cada cobrança e tenta primeiro o gateway mais barato. Se ele falhar, a cobrança sai pelo outro.', cost: 'Duas integrações para manter, atrás de uma mesma interface.' },
       { title: 'CPF cifrado, com busca por hash', why: 'O número é gravado cifrado e um hash com chave permite localizar a conta e impedir cadastros repetidos. O corpo dos webhooks, que traz dados do pagador, também é cifrado.', cost: 'Não há busca por parte do número, e a perda da chave tornaria os dados ilegíveis.' },
     ],
-    result: ['O fluxo de assinatura, consulta, simulação, proposta e saldo está implementado e coberto por mais de 130 testes automatizados.'],
+    result: ['O fluxo de assinatura, consulta, simulação, proposta e saldo está implementado. Os testes automatizados cobrem os casos em que um erro custaria dinheiro: pagamento avisado duas vezes, toque duplo, saque repetido e venda cancelada depois do saque.'],
   },
   {
     ...clube,
@@ -152,7 +152,7 @@ const en: Case[] = [
       { title: 'Two gateways, chosen by fee', why: 'The system calculates the cost of each charge and tries the cheaper gateway first. If it fails, the charge goes through the other one.', cost: 'Two integrations to maintain, behind a single interface.' },
       { title: 'Encrypted taxpayer IDs, searched by hash', why: 'The number is stored encrypted, and a keyed hash makes it possible to find an account and block duplicate sign-ups. Webhook bodies, which carry payer data, are encrypted too.', cost: 'No partial search, and losing the key would make the data unreadable.' },
     ],
-    result: ['Subscription, lookup, simulation, proposal and balance flows are implemented and covered by more than 130 automated tests.'],
+    result: ['Subscription, lookup, simulation, proposal and balance flows are implemented. Automated tests cover the cases where a mistake would cost money: a payment notified twice, a double tap, a repeated withdrawal and a sale cancelled after the withdrawal.'],
   },
   {
     ...clube,

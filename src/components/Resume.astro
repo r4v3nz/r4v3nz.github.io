@@ -16,7 +16,7 @@ const links = content[lang].links;
     <style>
       @page { size: A4; margin: 10mm 15mm; }
       * { box-sizing: border-box; margin: 0; padding: 0; }
-      body { font: 9pt/1.36 'Schibsted Grotesk Variable', Arial, sans-serif; color: #1a0d08; max-width: 178mm; margin: 24px auto; padding: 0 16px; }
+      body { font: 9.4pt/1.38 'Schibsted Grotesk Variable', Arial, sans-serif; color: #1a0d08; max-width: 178mm; margin: 24px auto; padding: 0 16px; }
       @media print { body { margin: 0; padding: 0; max-width: none; } }
       h1 { font-size: 24pt; line-height: 1.05; }
       .headline { font-size: 11.5pt; font-weight: 600; margin: 1mm 0 1.5mm; }
@@ -34,7 +34,7 @@ const links = content[lang].links;
     <h1>Vinicius Rodrigues</h1>
     <p class="headline">{r.headline}</p>
     <p>{r.place} | <a href={`mailto:${links.email}`}>{links.email}</a></p>
-    <p><a href={links.linkedin}>linkedin.com/in/viniciusrodriguesjose</a> | <a href={links.github}>github.com/r4v3nz</a> | <a href={links.tryhackme}>tryhackme.com/p/r4v3nz</a></p>
+    <p><a href={lang === 'pt' ? 'https://r4v3nz.github.io/' : 'https://r4v3nz.github.io/en/'}>{lang === 'pt' ? 'r4v3nz.github.io' : 'r4v3nz.github.io/en'}</a> | <a href={links.linkedin}>linkedin.com/in/viniciusrodriguesjose</a> | <a href={links.github}>github.com/r4v3nz</a> | <a href={links.tryhackme}>tryhackme.com/p/r4v3nz</a></p>
     <h2>{r.sections.profile}</h2>
     <p>{r.profile}</p>
     <h2>{r.sections.experience}</h2>
